@@ -1,0 +1,29 @@
+# Decision log
+
+## 2026-11-25 — Modbus access through pymodbus, not the core modbus integration
+- Decided: each config entry owns an `AsyncModbusTcpClient` (pymodbus), pinned to the
+  same version as HA's core `modbus` integration (`pymodbus==3.13.1`).
+- Why: the core modbus integration is YAML-only and cannot be configured from a config
+  entry; the goal is to drop YAML entirely.
+- Rejected: requiring a YAML modbus hub and calling `modbus.write_register`.
+
+## 2026-11-25 — One `select` entity per channel for the regular fil-pilote mode
+- Decided: options comfort, comfort_1, comfort_2, eco, frost_protection, off, mapped to
+  register values 5, 4, 3, 2, 1, 0 (FPControler mapping FW22.00+, regs 20–27).
+- Rejected: `climate` entity (no temperature, awkward hvac_mode/preset fit).
+
+## 2026-11-25 — Dual-heater (diode hack) switches are additive
+- Decided: channels listed in the `dual_channels` option get two extra switches,
+  heater A and heater B; the select stays available. Stale switches are removed
+  from the entity registry when a channel leaves the list.
+- Truth table (same as the old template switches): 5 → A on/B on, 1 → A on/B off,
+  0 → A off/B on, 2 → both off; 3/4 read as both on. A switch reads a fresh register
+  value before writing so the other heater's state is kept.
+- Rejected: replacing the select by the switches on dual channels.
+
+## 2026-11-25 — Configuration surface
+- Decided: config flow asks host, port, Modbus address, model (4 or 8 channels) and an
+  optional name; options flow holds polling interval (default 30 s) and dual channels.
+  No per-channel names: entities are renamed in the HA UI.
+- Unique ID: controller serial number (reg 17), falling back to `host:port:slave`.
+- Out of scope for v1: watchdog, default modes, "FP All", temperature, reset registers.

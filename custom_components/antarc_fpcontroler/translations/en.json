@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Antarc FpControler",
+        "description": "Connect to an FpControler fil-pilote controller over Modbus/TCP.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "slave": "Modbus address",
+          "channels": "Model",
+          "name": "Name"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the FpControler.",
+          "port": "Modbus/TCP port, usually 502.",
+          "slave": "Modbus device address of the FpControler (20 by default).",
+          "channels": "Number of fil-pilote outputs of the controller.",
+          "name": "Optional name of the controller; defaults to the host."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "dual_channels": "Dual-heater channels"
+        },
+        "data_description": {
+          "scan_interval": "How often the controller is polled.",
+          "dual_channels": "Channels wired to two heaters through opposite diodes. Each gets two switches, heater A and heater B."
+        }
+      }
+    }
+  },
+  "selector": {
+    "channels": {
+      "options": {
+        "4": "FpControler.4",
+        "8": "FpControler.8"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "fp_mode": {
+        "name": "Channel {channel}",
+        "state": {
+          "comfort": "Comfort",
+          "comfort_1": "Comfort -1 °C",
+          "comfort_2": "Comfort -2 °C",
+          "eco": "Eco",
+          "frost_protection": "Frost protection",
+          "off": "Off"
+        }
+      }
+    },
+    "switch": {
+      "heater_a": {
+        "name": "Channel {channel} heater A"
+      },
+      "heater_b": {
+        "name": "Channel {channel} heater B"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Cannot connect to the FpControler: {error}"
+    },
+    "update_failed": {
+      "message": "Error polling the FpControler: {error}"
+    },
+    "write_failed": {
+      "message": "Error writing to the FpControler: {error}"
+    },
+    "read_failed": {
+      "message": "Error reading from the FpControler: {error}"
+    }
+  }
+}

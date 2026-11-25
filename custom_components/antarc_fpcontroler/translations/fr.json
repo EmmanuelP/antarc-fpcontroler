@@ -1,0 +1,90 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Antarc FpControler",
+        "description": "Connexion à un contrôleur fil pilote FpControler en Modbus/TCP.",
+        "data": {
+          "host": "Hôte",
+          "port": "Port",
+          "slave": "Adresse Modbus",
+          "channels": "Modèle",
+          "name": "Nom"
+        },
+        "data_description": {
+          "host": "Nom d'hôte ou adresse IP du FpControler.",
+          "port": "Port Modbus/TCP, généralement 502.",
+          "slave": "Adresse Modbus du FpControler (20 par défaut).",
+          "channels": "Nombre de sorties fil pilote du contrôleur.",
+          "name": "Nom facultatif du contrôleur ; par défaut, l'hôte."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Échec de connexion",
+      "unknown": "Erreur inattendue"
+    },
+    "abort": {
+      "already_configured": "L'appareil est déjà configuré"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Intervalle d'interrogation (secondes)",
+          "dual_channels": "Voies double radiateur"
+        },
+        "data_description": {
+          "scan_interval": "Fréquence d'interrogation du contrôleur.",
+          "dual_channels": "Voies reliées à deux radiateurs via des diodes de sens opposés. Chacune reçoit deux interrupteurs, radiateur A et radiateur B."
+        }
+      }
+    }
+  },
+  "selector": {
+    "channels": {
+      "options": {
+        "4": "FpControler.4",
+        "8": "FpControler.8"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "fp_mode": {
+        "name": "Voie {channel}",
+        "state": {
+          "comfort": "Confort",
+          "comfort_1": "Confort -1 °C",
+          "comfort_2": "Confort -2 °C",
+          "eco": "Éco",
+          "frost_protection": "Hors-gel",
+          "off": "Arrêt"
+        }
+      }
+    },
+    "switch": {
+      "heater_a": {
+        "name": "Voie {channel} radiateur A"
+      },
+      "heater_b": {
+        "name": "Voie {channel} radiateur B"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Impossible de se connecter au FpControler : {error}"
+    },
+    "update_failed": {
+      "message": "Erreur d'interrogation du FpControler : {error}"
+    },
+    "write_failed": {
+      "message": "Erreur d'écriture vers le FpControler : {error}"
+    },
+    "read_failed": {
+      "message": "Erreur de lecture du FpControler : {error}"
+    }
+  }
+}
