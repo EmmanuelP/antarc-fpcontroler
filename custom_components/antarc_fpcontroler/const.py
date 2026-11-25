@@ -8,12 +8,10 @@ from typing import Final
 DOMAIN: Final = "antarc_fpcontroler"
 MANUFACTURER: Final = "Antarc"
 
-CONF_SLAVE: Final = "slave"
 CONF_CHANNELS: Final = "channels"
 CONF_DUAL_CHANNELS: Final = "dual_channels"
 
 DEFAULT_PORT: Final = 502
-DEFAULT_SLAVE: Final = 20
 DEFAULT_CHANNELS: Final = 8
 DEFAULT_SCAN_INTERVAL: Final = 30
 CHANNEL_COUNTS: Final = (4, 8)
@@ -23,6 +21,9 @@ REG_FW_REV: Final = 7
 REG_SERIAL: Final = 17
 REG_FP_BASE: Final = 20  # FP01 mode, FP02 is 21, ... FP08 is 27
 REG_MODEL: Final = 97
+
+# The Modbus device address is fixed to 20 on TCP models (manual, section 8.3).
+MODBUS_SLAVE: Final = 20
 
 
 class FpMode(IntEnum):

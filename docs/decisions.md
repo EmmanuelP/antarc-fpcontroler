@@ -27,3 +27,11 @@
   No per-channel names: entities are renamed in the HA UI.
 - Unique ID: controller serial number (reg 17), falling back to `host:port:slave`.
 - Out of scope for v1: watchdog, default modes, "FP All", temperature, reset registers.
+
+## 2026-11-25 — No Modbus address field (supersedes part of "Configuration surface")
+- Decided: the config flow no longer asks for the Modbus address; it is fixed to 20
+  (`MODBUS_SLAVE`). The fallback unique ID becomes `host:port`.
+- Why: the manual (section 8.3) states the slave address of TCP models is 20, not
+  modifiable and mandatory; the field could only cause misconfiguration.
+- Rejected: keeping it as an advanced field. RTU models or Modbus gateways would
+  need it back.

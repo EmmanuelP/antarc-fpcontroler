@@ -9,7 +9,6 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.antarc_fpcontroler.const import (
     CONF_CHANNELS,
     CONF_DUAL_CHANNELS,
-    CONF_SLAVE,
     DOMAIN,
 )
 
@@ -18,7 +17,6 @@ from .conftest import SERIAL, FakeModbusClient
 USER_INPUT = {
     CONF_HOST: "fpctrl01.local",
     CONF_PORT: 502,
-    CONF_SLAVE: 20,
     CONF_CHANNELS: "8",
     CONF_NAME: "Étage 2",
 }
@@ -41,7 +39,6 @@ async def test_user_flow(
     assert result["data"] == {
         CONF_HOST: "fpctrl01.local",
         CONF_PORT: 502,
-        CONF_SLAVE: 20,
         CONF_CHANNELS: 8,
     }
     assert result["result"].unique_id == str(SERIAL)
@@ -59,7 +56,7 @@ async def test_user_flow_no_serial(
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "fpctrl01.local"
-    assert result["result"].unique_id == "fpctrl01.local:502:20"
+    assert result["result"].unique_id == "fpctrl01.local:502"
 
 
 async def test_user_flow_cannot_connect_then_recover(
@@ -108,7 +105,7 @@ async def test_user_flow_already_configured(
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_USER}
     )
-    # Same host/port/slave
+    # Same host/port
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], USER_INPUT
     )

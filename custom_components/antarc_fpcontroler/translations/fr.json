@@ -7,14 +7,12 @@
         "data": {
           "host": "Hôte",
           "port": "Port",
-          "slave": "Adresse Modbus",
           "channels": "Modèle",
           "name": "Nom"
         },
         "data_description": {
           "host": "Nom d'hôte ou adresse IP du FpControler.",
           "port": "Port Modbus/TCP, généralement 502.",
-          "slave": "Adresse Modbus du FpControler (20 par défaut).",
           "channels": "Nombre de sorties fil pilote du contrôleur.",
           "name": "Nom facultatif du contrôleur ; par défaut, l'hôte."
         }

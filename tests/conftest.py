@@ -16,7 +16,6 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 from custom_components.antarc_fpcontroler.const import (
     CONF_CHANNELS,
     CONF_DUAL_CHANNELS,
-    CONF_SLAVE,
     DOMAIN,
 )
 
@@ -100,7 +99,6 @@ def config_entry() -> MockConfigEntry:
         data={
             CONF_HOST: "fpctrl01.local",
             CONF_PORT: 502,
-            CONF_SLAVE: 20,
             CONF_CHANNELS: 8,
         },
         options={CONF_SCAN_INTERVAL: 30, CONF_DUAL_CHANNELS: ["1"]},

@@ -7,14 +7,12 @@
         "data": {
           "host": "Host",
           "port": "Port",
-          "slave": "Modbus address",
           "channels": "Model",
           "name": "Name"
         },
         "data_description": {
           "host": "Hostname or IP address of the FpControler.",
           "port": "Modbus/TCP port, usually 502.",
-          "slave": "Modbus device address of the FpControler (20 by default).",
           "channels": "Number of fil-pilote outputs of the controller.",
           "name": "Optional name of the controller; defaults to the host."
         }

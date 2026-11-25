@@ -9,7 +9,7 @@ import logging
 from pymodbus.client import AsyncModbusTcpClient
 from pymodbus.exceptions import ModbusException
 
-from .const import REG_FP_BASE, REG_FW_REV, REG_MODEL, REG_SERIAL
+from .const import MODBUS_SLAVE, REG_FP_BASE, REG_FW_REV, REG_MODEL, REG_SERIAL
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -30,11 +30,10 @@ class FpControlerInfo:
 class FpControlerHub:
     """Serialised access to one FpControler."""
 
-    def __init__(self, host: str, port: int, slave: int, channels: int) -> None:
+    def __init__(self, host: str, port: int, channels: int) -> None:
         """Initialise the hub."""
         self.host = host
         self.port = port
-        self.slave = slave
         self.channels = channels
         self._client = AsyncModbusTcpClient(host, port=port, timeout=3, retries=1)
         self._lock = asyncio.Lock()
@@ -48,7 +47,7 @@ class FpControlerHub:
             await self._ensure_connected()
             try:
                 result = await self._client.read_holding_registers(
-                    address, count=count, device_id=self.slave
+                    address, count=count, device_id=MODBUS_SLAVE
                 )
             except ModbusException as err:
                 raise FpControlerError(str(err)) from err
@@ -79,7 +78,7 @@ class FpControlerHub:
             await self._ensure_connected()
             try:
                 result = await self._client.write_register(
-                    address, value, device_id=self.slave
+                    address, value, device_id=MODBUS_SLAVE
                 )
             except ModbusException as err:
                 raise FpControlerError(str(err)) from err

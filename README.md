@@ -18,6 +18,14 @@ controllers over Modbus/TCP. It replaces the manual `modbus:` and `template:` YA
   | off      | on       | Off          |
   | off      | off      | Eco          |
 
+  **Wiring note:** a heater whose phase and neutral are swapped reads *Frost
+  protection* and *Off* the other way round (FpControler manual, section 6.5).
+  On a dual-heater channel this swaps heater A and heater B: either rename the two
+  switches, or swap phase and neutral on that heater. If *all* heaters on a
+  controller behave that way, swap phase and neutral on the FpControler instead.
+  Comfort -1 °C and Comfort -2 °C are sent on a 5-minute cycle, so heaters can take
+  up to 5 minutes to react to them.
+
 ## Installation
 ### HACS
 Add this repository as a custom repository (type *Integration*) in HACS, install
@@ -28,7 +36,7 @@ directory and restart Home Assistant.
 
 ## Configuration
 *Settings → Devices & services → Add integration → Antarc FpControler*, then enter:
-- **Host**, **Port** (502), **Modbus address** (20 by default)
+- **Host** and **Port** (502)
 - **Model**: 4 or 8 outputs
 - **Name** (optional, defaults to the host)
 

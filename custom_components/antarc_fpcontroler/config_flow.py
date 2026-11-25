@@ -27,11 +27,9 @@ from .const import (
     CHANNEL_COUNTS,
     CONF_CHANNELS,
     CONF_DUAL_CHANNELS,
-    CONF_SLAVE,
     DEFAULT_CHANNELS,
     DEFAULT_PORT,
     DEFAULT_SCAN_INTERVAL,
-    DEFAULT_SLAVE,
     DOMAIN,
 )
 from .coordinator import FpControlerConfigEntry
@@ -52,7 +50,6 @@ STEP_USER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): TextSelector(),
         vol.Required(CONF_PORT, default=DEFAULT_PORT): _int_box(1, 65535),
-        vol.Required(CONF_SLAVE, default=DEFAULT_SLAVE): _int_box(1, 254),
         vol.Required(CONF_CHANNELS, default=str(DEFAULT_CHANNELS)): SelectSelector(
             SelectSelectorConfig(
                 options=[str(n) for n in CHANNEL_COUNTS],
@@ -65,11 +62,9 @@ STEP_USER_SCHEMA = vol.Schema(
 )
 
 
-async def _async_probe(
-    host: str, port: int, slave: int, channels: int
-) -> FpControlerInfo:
+async def _async_probe(host: str, port: int, channels: int) -> FpControlerInfo:
     """Connect to the controller and read its identity and modes."""
-    hub = FpControlerHub(host, port, slave, channels)
+    hub = FpControlerHub(host, port, channels)
     try:
         info = await hub.async_read_info()
         await hub.async_read_modes()
@@ -91,22 +86,17 @@ class FpControlerConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             host = user_input[CONF_HOST].strip()
             port = int(user_input[CONF_PORT])
-            slave = int(user_input[CONF_SLAVE])
             channels = int(user_input[CONF_CHANNELS])
-            self._async_abort_entries_match(
-                {CONF_HOST: host, CONF_PORT: port, CONF_SLAVE: slave}
-            )
+            self._async_abort_entries_match({CONF_HOST: host, CONF_PORT: port})
             try:
-                info = await _async_probe(host, port, slave, channels)
+                info = await _async_probe(host, port, channels)
             except FpControlerError:
                 errors["base"] = "cannot_connect"
             except Exception:
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
             else:
-                unique_id = (
-                    str(info.serial) if info.serial else f"{host}:{port}:{slave}"
-                )
+                unique_id = str(info.serial) if info.serial else f"{host}:{port}"
                 await self.async_set_unique_id(unique_id)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
@@ -114,7 +104,6 @@ class FpControlerConfigFlow(ConfigFlow, domain=DOMAIN):
                     data={
                         CONF_HOST: host,
                         CONF_PORT: port,
-                        CONF_SLAVE: slave,
                         CONF_CHANNELS: channels,
                     },
                 )

@@ -6,7 +6,7 @@ from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 
-from .const import CONF_CHANNELS, CONF_SLAVE, DOMAIN
+from .const import CONF_CHANNELS, DOMAIN
 from .coordinator import FpControlerConfigEntry, FpControlerCoordinator, FpControlerData
 from .hub import FpControlerError, FpControlerHub
 
@@ -18,7 +18,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: FpControlerConfigEntry) 
     hub = FpControlerHub(
         entry.data[CONF_HOST],
         entry.data[CONF_PORT],
-        entry.data[CONF_SLAVE],
         entry.data[CONF_CHANNELS],
     )
     try:
