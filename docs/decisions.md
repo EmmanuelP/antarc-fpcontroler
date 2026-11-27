@@ -35,3 +35,19 @@
   modifiable and mandatory; the field could only cause misconfiguration.
 - Rejected: keeping it as an advanced field. RTU models or Modbus gateways would
   need it back.
+
+## 2026-11-27 — Integration icon shipped in `brand/`
+- Decided: the Antarc symbol (gear in a gradient rhombus, no text), supplied by the
+  user as `icon.png` (256 px) and `icon@2x.png` (512 px), lives in
+  `custom_components/antarc_fpcontroler/brand/`, which HA serves for custom
+  integrations.
+- Rejected: a pull request to home-assistant/brands, and cropping the logo from the
+  PDF or website, both too low resolution (about 140 px).
+
+## 2026-11-27 — Controller photo as integration icon (supersedes "Integration icon")
+- Decided: `brand/icon.png` / `icon@2x.png` show a photo of the FpControler (supplied
+  by the user) on a transparent background, trimmed and centred, instead of the
+  Antarc symbol.
+- Why: avoid using the manufacturer's mark as the integration's icon.
+- Rejected: the Antarc symbol; the first photo version (white background and a
+  leftover "Suivant" tooltip).

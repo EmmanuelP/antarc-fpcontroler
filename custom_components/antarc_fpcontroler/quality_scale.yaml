@@ -5,8 +5,8 @@ rules:
     comment: The integration does not register actions.
   appropriate-polling: done
   brands:
-    status: todo
-    comment: Brand assets to be submitted to home-assistant/brands.
+    status: done
+    comment: Icons ship with the integration in brand/ (local brand images).
   common-modules: done
   config-flow-test-coverage: done
   config-flow: done
