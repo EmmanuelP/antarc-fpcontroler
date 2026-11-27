@@ -51,3 +51,15 @@
 - Why: avoid using the manufacturer's mark as the integration's icon.
 - Rejected: the Antarc symbol; the first photo version (white background and a
   leftover "Suivant" tooltip).
+
+## 2026-11-27 — Minimal CI: one GitHub Actions job with uv
+- Decided: `.github/workflows/tests.yml` runs ruff and pytest on Python 3.14 only, on
+  pushes to `main` and on pull requests, skipping docs/Markdown-only changes and
+  cancelling superseded runs. uv installs the packages, with its cache keyed on
+  `requirements_test.txt`, which is pinned to exact versions.
+- Why: the Home Assistant test environment is large; pins plus the uv cache keep each
+  run short and reproducible. HA 2026.10 needs Python >= 3.14.2, so `pyproject.toml`
+  now says `>=3.14`.
+- Rejected: a Python version matrix, coverage upload, and pip with `actions/setup-python`
+  (slower installs). Unpinned test deps were rejected too: they can break CI
+  unexpectedly and defeat the cache.

@@ -1,5 +1,7 @@
 # Antarc FpControler for Home Assistant
 
+[![Tests](https://github.com/EmmanuelP/antarc-fpcontroler/actions/workflows/tests.yml/badge.svg)](https://github.com/EmmanuelP/antarc-fpcontroler/actions/workflows/tests.yml)
+
 Custom integration for [Antarc](https://www.antarc.fr) **FpControler.4/8** "fil pilote"
 controllers over Modbus/TCP.
 
