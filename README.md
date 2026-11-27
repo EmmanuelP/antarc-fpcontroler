@@ -1,8 +1,7 @@
 # Antarc FpControler for Home Assistant
 
 Custom integration for [Antarc](https://www.antarc.fr) **FpControler.4/8** "fil pilote"
-controllers over Modbus/TCP. It replaces the manual `modbus:` and `template:` YAML
-(see `docs/homeassistant-config.yaml`) with a UI configuration.
+controllers over Modbus/TCP.
 
 ## Features
 - One **select** per output: Comfort, Comfort -1 °C, Comfort -2 °C, Eco,
