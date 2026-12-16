@@ -1,0 +1,31 @@
+{
+  "entity": {
+    "select": {
+      "fp_mode": {
+        "default": "mdi:radiator",
+        "state": {
+          "comfort": "mdi:radiator",
+          "comfort_1": "mdi:thermometer-chevron-down",
+          "comfort_2": "mdi:thermometer-minus",
+          "eco": "mdi:leaf",
+          "frost_protection": "mdi:snowflake-thermometer",
+          "off": "mdi:radiator-off"
+        }
+      }
+    },
+    "switch": {
+      "heater_a": {
+        "default": "mdi:radiator",
+        "state": {
+          "off": "mdi:radiator-off"
+        }
+      },
+      "heater_b": {
+        "default": "mdi:radiator",
+        "state": {
+          "off": "mdi:radiator-off"
+        }
+      }
+    }
+  }
+}

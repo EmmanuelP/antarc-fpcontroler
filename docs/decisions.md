@@ -73,3 +73,11 @@
   inconsistent with the first configuration and ambiguous with several controllers.
 - Rejected: an entry update listener (HA refuses it with `OptionsFlowWithReload`), and
   keeping HA's integration-name fallback.
+
+## 2026-12-16 — Mode icons through icon translations
+- Decided: `icons.json` gives each fil-pilote mode of the `fp_mode` select a state icon
+  (radiator, thermometer down/minus, leaf, snowflake-thermometer, radiator-off), and
+  the heater switches a radiator / radiator-off icon. The frontend uses them for the
+  entity icon and for per-option icons where a card shows them (Tile "select options").
+- Rejected: `_attr_icon` or an `icon` property in Python, which HA discourages and which
+  bypasses icon translations.
