@@ -11,7 +11,8 @@ from homeassistant.config_entries import (
     OptionsFlowWithReload,
 )
 from homeassistant.const import CONF_HOST, CONF_NAME, CONF_PORT, CONF_SCAN_INTERVAL
-from homeassistant.core import callback
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
@@ -46,7 +47,7 @@ def _int_box(minimum: int, maximum: int) -> NumberSelector:
     )
 
 
-STEP_USER_SCHEMA = vol.Schema(
+STEP_RECONFIGURE_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_HOST): TextSelector(),
         vol.Required(CONF_PORT, default=DEFAULT_PORT): _int_box(1, 65535),
@@ -57,9 +58,40 @@ STEP_USER_SCHEMA = vol.Schema(
                 translation_key=CONF_CHANNELS,
             )
         ),
-        vol.Optional(CONF_NAME): TextSelector(),
     }
 )
+
+STEP_USER_SCHEMA = STEP_RECONFIGURE_SCHEMA.extend(
+    {vol.Optional(CONF_NAME): TextSelector()}
+)
+
+
+def _unique_id(info: FpControlerInfo, host: str, port: int) -> str:
+    """Return the entry unique ID: the serial, or host:port without one."""
+    return str(info.serial) if info.serial else f"{host}:{port}"
+
+
+@callback
+def _async_migrate_unique_id(
+    hass: HomeAssistant, entry: FpControlerConfigEntry, new_uid: str
+) -> None:
+    """Move the entities and the device of an entry to a new controller ID.
+
+    Entity IDs, names, areas and history are tied to the registry entries,
+    so they survive the replacement of the controller.
+    """
+    old_uid = str(entry.unique_id)
+    ent_reg = er.async_get(hass)
+    for reg_entry in er.async_entries_for_config_entry(ent_reg, entry.entry_id):
+        if reg_entry.unique_id.startswith(f"{old_uid}_"):
+            ent_reg.async_update_entity(
+                reg_entry.entity_id,
+                new_unique_id=new_uid + reg_entry.unique_id[len(old_uid) :],
+            )
+    dev_reg = dr.async_get(hass)
+    device = dev_reg.async_get_device_by_identifier((DOMAIN, old_uid), entry.entry_id)
+    if device is not None:
+        dev_reg.async_update_device(device.id, new_identifiers={(DOMAIN, new_uid)})
 
 
 async def _async_probe(host: str, port: int, channels: int) -> FpControlerInfo:
@@ -96,8 +128,7 @@ class FpControlerConfigFlow(ConfigFlow, domain=DOMAIN):
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
             else:
-                unique_id = str(info.serial) if info.serial else f"{host}:{port}"
-                await self.async_set_unique_id(unique_id)
+                await self.async_set_unique_id(_unique_id(info, host, port))
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title=user_input.get(CONF_NAME) or host,
@@ -111,6 +142,66 @@ class FpControlerConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=self.add_suggested_values_to_schema(
                 STEP_USER_SCHEMA, user_input
+            ),
+            errors=errors,
+        )
+
+    async def async_step_reconfigure(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Change the connection settings, or replace the controller.
+
+        A controller with another serial number is accepted on purpose, so
+        that a faulty unit can be swapped without losing its entities.
+        """
+        entry: FpControlerConfigEntry = self._get_reconfigure_entry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            host = user_input[CONF_HOST].strip()
+            port = int(user_input[CONF_PORT])
+            channels = int(user_input[CONF_CHANNELS])
+            try:
+                info = await _async_probe(host, port, channels)
+            except FpControlerError:
+                errors["base"] = "cannot_connect"
+            except Exception:
+                _LOGGER.exception("Unexpected exception")
+                errors["base"] = "unknown"
+            else:
+                new_uid = _unique_id(info, host, port)
+                if new_uid != entry.unique_id:
+                    if self.hass.config_entries.async_entry_for_domain_unique_id(
+                        DOMAIN, new_uid
+                    ):
+                        return self.async_abort(reason="already_configured")
+                    _async_migrate_unique_id(self.hass, entry, new_uid)
+                options = dict(entry.options)
+                if CONF_DUAL_CHANNELS in options:
+                    options[CONF_DUAL_CHANNELS] = [
+                        c for c in options[CONF_DUAL_CHANNELS] if int(c) <= channels
+                    ]
+                title = entry.title
+                if title == entry.data[CONF_HOST]:
+                    title = host
+                return self.async_update_reload_and_abort(
+                    entry,
+                    unique_id=new_uid,
+                    title=title,
+                    data_updates={
+                        CONF_HOST: host,
+                        CONF_PORT: port,
+                        CONF_CHANNELS: channels,
+                    },
+                    options=options,
+                )
+        suggested = user_input or {
+            **entry.data,
+            CONF_CHANNELS: str(entry.data[CONF_CHANNELS]),
+        }
+        return self.async_show_form(
+            step_id="reconfigure",
+            data_schema=self.add_suggested_values_to_schema(
+                STEP_RECONFIGURE_SCHEMA, suggested
             ),
             errors=errors,
         )

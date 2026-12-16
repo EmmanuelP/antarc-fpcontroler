@@ -16,6 +16,20 @@
           "channels": "Nombre de sorties fil pilote du contrôleur.",
           "name": "Nom facultatif du contrôleur ; par défaut, l'hôte."
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigurer le FpControler",
+        "description": "Modifier les paramètres de connexion, ou faire pointer cette entrée vers un contrôleur de remplacement. Les entités, leurs identifiants, l'historique et les réglages sont conservés.",
+        "data": {
+          "host": "Hôte",
+          "port": "Port",
+          "channels": "Modèle"
+        },
+        "data_description": {
+          "host": "Nom d'hôte ou adresse IP du FpControler.",
+          "port": "Port Modbus/TCP, généralement 502.",
+          "channels": "Nombre de sorties fil pilote du contrôleur. Les voies au-delà de ce nombre sont supprimées."
+        }
       }
     },
     "error": {
@@ -23,7 +37,8 @@
       "unknown": "Erreur inattendue"
     },
     "abort": {
-      "already_configured": "L'appareil est déjà configuré"
+      "already_configured": "L'appareil est déjà configuré",
+      "reconfigure_successful": "Reconfiguration réussie"
     }
   },
   "options": {

@@ -44,6 +44,12 @@ directory and restart Home Assistant.
 Add one entry per controller. Under **Configure** you can set the polling interval
 (30 s by default) and the dual-heater channels.
 
+### Changing the host or replacing a controller
+*Settings → Devices & services → Antarc FpControler → ⋮ → Reconfigure* lets you change
+the host, port or model. You can also point the entry to a replacement controller,
+even though it has another serial number. The entities keep their IDs, names, areas
+and history. If the new model has fewer outputs, the extra channels are removed.
+
 ### Migrating from YAML
 For each `modbus:` hub, add one entry with the same host. Switch `address: 20 + n`
 becomes channel `n + 1`. For the template switches, enable that channel as dual

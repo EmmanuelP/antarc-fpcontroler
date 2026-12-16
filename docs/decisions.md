@@ -81,3 +81,15 @@
   entity icon and for per-option icons where a card shows them (Tile "select options").
 - Rejected: `_attr_icon` or an `icon` property in Python, which HA discourages and which
   bypasses icon translations.
+
+## 2026-12-16 — Reconfigure flow that can replace the controller
+- Decided: a `reconfigure` step changes host, port and model. It accepts a controller
+  with another serial: the entry unique ID, the entity unique IDs (serial prefix) and the
+  device identifier are migrated, so entity IDs, names, areas and history are kept. A
+  serial already used by another entry aborts with `already_configured`. The title
+  follows the host unless the user named the entry. With a smaller model, the selects
+  and dual-heater channels above the new count are removed.
+- Why: swapping a faulty unit should not force delete + re-add, which loses entities.
+- Rejected: aborting on a serial mismatch (HA's usual reconfigure rule), and switching
+  entity unique IDs to the entry ID (needs a registry migration for every install and
+  gives up serial-based duplicate detection).

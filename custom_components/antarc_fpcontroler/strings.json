@@ -16,6 +16,20 @@
           "channels": "Number of fil-pilote outputs of the controller.",
           "name": "Optional name of the controller; defaults to the host."
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure the FpControler",
+        "description": "Change the connection settings, or point this entry to a replacement controller. Entities, their IDs, history and settings are kept.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "channels": "Model"
+        },
+        "data_description": {
+          "host": "Hostname or IP address of the FpControler.",
+          "port": "Modbus/TCP port, usually 502.",
+          "channels": "Number of fil-pilote outputs of the controller. Channels beyond this number are removed."
+        }
       }
     },
     "error": {
@@ -23,7 +37,8 @@
       "unknown": "Unexpected error"
     },
     "abort": {
-      "already_configured": "Device is already configured"
+      "already_configured": "Device is already configured",
+      "reconfigure_successful": "Reconfiguration successful"
     }
   },
   "options": {
