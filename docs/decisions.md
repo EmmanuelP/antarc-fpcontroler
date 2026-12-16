@@ -93,3 +93,13 @@
 - Rejected: aborting on a serial mismatch (HA's usual reconfigure rule), and switching
   entity unique IDs to the entry ID (needs a registry migration for every install and
   gives up serial-based duplicate detection).
+
+## 2026-12-16 — Gold quality scale: diagnostics and exemptions
+- Decided: add config entry diagnostics with entry data/options, controller info and
+  the raw registers. Host, serial, unique ID and title are redacted, since the title
+  defaults to the host. The README gets the Gold documentation sections. Discovery is
+  exempt because the controller has no mDNS/SSDP and its MAC prefix is unknown.
+  dynamic/stale devices, entity category/device class/disabled-by-default and repair
+  issues are exempt too.
+- Rejected: syrupy snapshots for the diagnostics test (a plain dict is enough for one
+  small payload), and a DHCP matcher on a guessed MAC prefix.

@@ -27,6 +27,59 @@ rules:
   test-before-setup: done
   unique-config-entry: done
 
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: Modbus/TCP has no credentials.
+  test-coverage: done
+
   # Gold
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: >-
+      The FpControler announces no mDNS/SSDP service, and its MAC address prefix
+      is not known, so there is nothing to match.
+  discovery-update-info:
+    status: exempt
+    comment: No discovery.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: One device per config entry.
+  entity-category:
+    status: exempt
+    comment: All entities are primary controls.
+  entity-device-class:
+    status: exempt
+    comment: No device class fits a fil-pilote mode select or a heater switch.
+  entity-disabled-by-default:
+    status: exempt
+    comment: No noisy or rarely used entities.
+  entity-translations: done
+  exception-translations: done
   icon-translations: done
   reconfiguration-flow: done
+  repair-issues:
+    status: exempt
+    comment: No situation needs a repair issue; errors are reported by the flows.
+  stale-devices:
+    status: exempt
+    comment: >-
+      One device per config entry, removed with it. Entities of removed channels are
+      cleaned up at setup.
