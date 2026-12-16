@@ -1,12 +1,12 @@
 {
   "domain": "antarc_fpcontroler",
   "name": "Antarc FpControler",
-  "codeowners": [],
+  "codeowners": ["@EmmanuelP"],
   "config_flow": true,
-  "documentation": "https://github.com/OWNER/antarc-fpcontroler",
+  "documentation": "https://github.com/EmmanuelP/antarc-fpcontroler",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/OWNER/antarc-fpcontroler/issues",
+  "issue_tracker": "https://github.com/EmmanuelP/antarc-fpcontroler/issues",
   "loggers": ["pymodbus"],
   "requirements": ["pymodbus==3.13.1"],
   "version": "0.1.0"
