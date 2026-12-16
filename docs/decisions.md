@@ -63,3 +63,13 @@
 - Rejected: a Python version matrix, coverage upload, and pip with `actions/setup-python`
   (slower installs). Unpinned test deps were rejected too: they can break CI
   unexpectedly and defeat the cache.
+
+## 2026-12-16 — An empty hub title falls back to the host
+- Decided: when the config entry title is empty (the user cleared the hub name), the
+  integration sets it back to the host, as the config flow does on first setup. The
+  device name follows the title. Done at setup and through the
+  `SIGNAL_CONFIG_ENTRY_CHANGED` dispatcher signal.
+- Why: HA otherwise shows the integration name ("Antarc FpControler"), which is
+  inconsistent with the first configuration and ambiguous with several controllers.
+- Rejected: an entry update listener (HA refuses it with `OptionsFlowWithReload`), and
+  keeping HA's integration-name fallback.
