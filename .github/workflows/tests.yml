@@ -35,5 +35,8 @@ jobs:
       - name: Ruff
         run: .venv/bin/ruff check .
 
+      - name: Ruff format
+        run: .venv/bin/ruff format --check .
+
       - name: Pytest
         run: .venv/bin/python -m pytest -q -p no:cacheprovider
