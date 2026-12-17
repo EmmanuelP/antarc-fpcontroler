@@ -14,13 +14,6 @@ controllers over Modbus/TCP.
 
   ![Dual-heater wiring: one fil-pilote output, two diodes of opposite direction](docs/dual-heater-diode.svg)
 
-  | Heater A | Heater B | Mode written |
-  |----------|----------|--------------|
-  | on       | on       | Comfort      |
-  | on       | off      | Frost protection |
-  | off      | on       | Off          |
-  | off      | off      | Eco          |
-
   **Wiring note:** a heater whose phase and neutral are swapped reads *Frost
   protection* and *Off* the other way round (FpControler manual, section 6.5).
   On a dual-heater channel this swaps heater A and heater B: either rename the two
