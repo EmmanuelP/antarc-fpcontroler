@@ -12,6 +12,8 @@ controllers over Modbus/TCP.
   diodes of opposite direction, enable the channel under *Configure → Dual-heater
   channels* to get two on/off switches, *heater A* and *heater B*:
 
+  ![Dual-heater wiring: one fil-pilote output, two diodes of opposite direction](docs/dual-heater-diode.svg)
+
   | Heater A | Heater B | Mode written |
   |----------|----------|--------------|
   | on       | on       | Comfort      |

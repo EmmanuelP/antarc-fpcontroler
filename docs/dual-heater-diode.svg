@@ -1,0 +1,108 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='900' height='700' viewBox='0 0 900 700'>
+<title>Dual-heater channel: two heaters on one fil-pilote output</title>
+<rect width='900' height='700' rx='12' fill='white'/>
+<text x='40' y='40' font-family='Helvetica, Arial, sans-serif' font-size='20' text-anchor='start' font-weight='bold' fill='#1f2933' >Dual-heater channel: two heaters on one fil-pilote output</text>
+<polyline points='40,80 870,80' fill='none' stroke='#8d5524' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='40,330 870,330' fill='none' stroke='#2f6fb3' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#8d5524' >L (phase)</text>
+<text x='40' y='350' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#2f6fb3' >N (neutral)</text>
+<rect x='70' y='150' width='170' height='110' rx='8' fill='#f1f3f5' stroke='#1f2933' stroke-width='2'/>
+<text x='155.0' y='192' font-family='Helvetica, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1f2933' >FpControler</text>
+<text x='155.0' y='214' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='middle' font-weight='normal' fill='#52606d' >output n</text>
+<polyline points='110,80 110,150' fill='none' stroke='#8d5524' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='110' cy='80' r='4' fill='#8d5524'/>
+<polyline points='110,260 110,330' fill='none' stroke='#2f6fb3' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='110' cy='330' r='4' fill='#2f6fb3'/>
+<circle cx='240' cy='205' r='4' fill='white' stroke='#1f2933' stroke-width='2'/>
+<text x='230' y='229' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='end' font-weight='bold' fill='#1f2933' >FP</text>
+<polyline points='244,205 330,205' fill='none' stroke='#d9480f' stroke-width='2.5' stroke-linejoin='round'/>
+<circle cx='330' cy='205' r='4' fill='#d9480f'/>
+<polyline points='330,135 330,275' fill='none' stroke='#d9480f' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='330,135 596,135' fill='none' stroke='#d9480f' stroke-width='2.5' stroke-linejoin='round'/>
+<polyline points='330,275 596,275' fill='none' stroke='#d9480f' stroke-width='2.5' stroke-linejoin='round'/>
+<text x='270' y='195' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#d9480f' font-style='italic'>fil pilote</text>
+<polygon points='442,122 442,148 468,135' fill='#1f2933'/>
+<polyline points='468,122 468,148' fill='none' stroke='#1f2933' stroke-width='3' stroke-linejoin='round'/>
+<polygon points='468,262 468,288 442,275' fill='#1f2933'/>
+<polyline points='442,262 442,288' fill='none' stroke='#1f2933' stroke-width='3' stroke-linejoin='round'/>
+<text x='455' y='113' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#1f2933' >D1  (1N4007)</text>
+<text x='455' y='167' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#52606d' >passes + half-waves</text>
+<text x='455' y='253' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='middle' font-weight='bold' fill='#1f2933' >D2  (1N4007)</text>
+<text x='455' y='307' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#52606d' >passes − half-waves</text>
+<rect x='600' y='100' width='170' height='70' rx='8' fill='#fff4e6' stroke='#1f2933' stroke-width='2'/>
+<text x='685.0' y='131' font-family='Helvetica, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1f2933' >Heater A</text>
+<text x='685.0' y='151' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#52606d' >electric heater</text>
+<circle cx='600' cy='135' r='4' fill='white' stroke='#1f2933' stroke-width='2'/>
+<text x='608' y='115' font-family='Helvetica, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='bold' fill='#52606d' >FP</text>
+<rect x='600' y='240' width='170' height='70' rx='8' fill='#fff4e6' stroke='#1f2933' stroke-width='2'/>
+<text x='685.0' y='271' font-family='Helvetica, Arial, sans-serif' font-size='16' text-anchor='middle' font-weight='bold' fill='#1f2933' >Heater B</text>
+<text x='685.0' y='291' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='middle' font-weight='normal' fill='#52606d' >electric heater</text>
+<circle cx='600' cy='275' r='4' fill='white' stroke='#1f2933' stroke-width='2'/>
+<text x='608' y='255' font-family='Helvetica, Arial, sans-serif' font-size='11' text-anchor='start' font-weight='bold' fill='#52606d' >FP</text>
+<polyline points='700,100 700,80' fill='none' stroke='#8d5524' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='700' cy='80' r='4' fill='#8d5524'/>
+<polyline points='770,150 820,150 820,330' fill='none' stroke='#2f6fb3' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='820' cy='330' r='4' fill='#2f6fb3'/>
+<polyline points='700,310 700,330' fill='none' stroke='#2f6fb3' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='700' cy='330' r='4' fill='#2f6fb3'/>
+<path d='M770,260 L812,260 A8,8 0 0 1 828,260 L850,260 L850,80' fill='none' stroke='#8d5524' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='850' cy='80' r='4' fill='#8d5524'/>
+<rect x='40' y='385' width='820' height='34' fill='#f1f3f5'/>
+<text x='52' y='407' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#1f2933' >Mode written (switches)</text>
+<text x='262' y='407' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#1f2933' >Signal on fil pilote</text>
+<text x='432' y='407' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#1f2933' >Heater A sees</text>
+<text x='657' y='407' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#1f2933' >Heater B sees</text>
+<text x='52' y='445.0' font-family='Helvetica, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#1f2933' >Comfort</text>
+<text x='52' y='463.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >A on · B on</text>
+<line x1='262' y1='448.0' x2='334' y2='448.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M262,448.0 L280.0,448.0 L298.0,448.0 L316.0,448.0 L334.0,448.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<line x1='432' y1='448.0' x2='504' y2='448.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M432,448.0 L450.0,448.0 L468.0,448.0 L486.0,448.0 L504.0,448.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='520' y='445.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#2b8a3e' >ON</text>
+<text x='520' y='463.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Comfort</text>
+<line x1='657' y1='448.0' x2='729' y2='448.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M657,448.0 L675.0,448.0 L693.0,448.0 L711.0,448.0 L729.0,448.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='745' y='445.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#2b8a3e' >ON</text>
+<text x='745' y='463.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Comfort</text>
+<rect x='40' y='477' width='820' height='58' fill='#f8f9fa'/>
+<text x='52' y='503.0' font-family='Helvetica, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#1f2933' >Frost protection</text>
+<text x='52' y='521.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >A on · B off</text>
+<line x1='262' y1='506.0' x2='334' y2='506.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M262,506.0 L280.0,506.0 Q289.0,528.0 298.0,506.0 L316.0,506.0 Q325.0,528.0 334.0,506.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<line x1='432' y1='506.0' x2='504' y2='506.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M432,506.0 L450.0,506.0 L468.0,506.0 L486.0,506.0 L504.0,506.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='520' y='503.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#2b8a3e' >ON</text>
+<text x='520' y='521.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Comfort</text>
+<line x1='657' y1='506.0' x2='729' y2='506.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M657,506.0 L675.0,506.0 Q684.0,528.0 693.0,506.0 L711.0,506.0 Q720.0,528.0 729.0,506.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='745' y='503.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#868e96' >OFF</text>
+<text x='745' y='521.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Frost prot.</text>
+<text x='52' y='561.0' font-family='Helvetica, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#1f2933' >Off</text>
+<text x='52' y='579.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >A off · B on</text>
+<line x1='262' y1='564.0' x2='334' y2='564.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M262,564.0 Q271.0,542.0 280.0,564.0 L298.0,564.0 Q307.0,542.0 316.0,564.0 L334.0,564.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<line x1='432' y1='564.0' x2='504' y2='564.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M432,564.0 Q441.0,542.0 450.0,564.0 L468.0,564.0 Q477.0,542.0 486.0,564.0 L504.0,564.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='520' y='561.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#868e96' >OFF</text>
+<text x='520' y='579.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Off</text>
+<line x1='657' y1='564.0' x2='729' y2='564.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M657,564.0 L675.0,564.0 L693.0,564.0 L711.0,564.0 L729.0,564.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='745' y='561.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#2b8a3e' >ON</text>
+<text x='745' y='579.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Comfort</text>
+<rect x='40' y='593' width='820' height='58' fill='#f8f9fa'/>
+<text x='52' y='619.0' font-family='Helvetica, Arial, sans-serif' font-size='14' text-anchor='start' font-weight='bold' fill='#1f2933' >Eco</text>
+<text x='52' y='637.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >A off · B off</text>
+<line x1='262' y1='622.0' x2='334' y2='622.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M262,622.0 Q271.0,600.0 280.0,622.0 Q289.0,644.0 298.0,622.0 Q307.0,600.0 316.0,622.0 Q325.0,644.0 334.0,622.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<line x1='432' y1='622.0' x2='504' y2='622.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M432,622.0 Q441.0,600.0 450.0,622.0 L468.0,622.0 Q477.0,600.0 486.0,622.0 L504.0,622.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='520' y='619.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#868e96' >OFF</text>
+<text x='520' y='637.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Off</text>
+<line x1='657' y1='622.0' x2='729' y2='622.0' stroke='#ced4da' stroke-width='1'/>
+<path d='M657,622.0 L675.0,622.0 Q684.0,644.0 693.0,622.0 L711.0,622.0 Q720.0,644.0 729.0,622.0' fill='none' stroke='#d9480f' stroke-width='2.2' stroke-linejoin='round'/>
+<text x='745' y='619.0' font-family='Helvetica, Arial, sans-serif' font-size='13' text-anchor='start' font-weight='bold' fill='#868e96' >OFF</text>
+<text x='745' y='637.0' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Frost prot.</text>
+<rect x='40' y='385' width='820' height='266' fill='none' stroke='#ced4da'/>
+<text x='40' y='677' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >Half-wave polarity is measured on the fil pilote relative to neutral. Heater B “off” is fil-pilote Frost protection (about 7 °C).</text>
+<text x='40' y='695' font-family='Helvetica, Arial, sans-serif' font-size='12' text-anchor='start' font-weight='normal' fill='#52606d' >A heater with phase and neutral swapped reads + and − the other way round, which swaps heater A and heater B.</text>
+</svg>
